@@ -1,6 +1,6 @@
 ---
 name: update-github-info
-description: Refresh the GitHub Info page with practical updates from official GitHub sources.
+description: Refresh the GitHub Info page with concise, practical guidance from official GitHub sources.
 intent: Keep Mona's GitHub Info page current with concise, practical, source-backed guidance for developers.
 on:
   schedule: daily
@@ -17,7 +17,7 @@ network:
     - github.com
 tools:
   edit: true
-  web-fetch:
+  web-fetch: {}
 safe-outputs:
   create-pull-request:
     allowed-files:
@@ -30,22 +30,20 @@ safe-outputs:
 
 # Update GitHub Info
 
-Read `notes/mona-notes.md` and the current `site/content/github-info.md` before
-making any changes. Web-fetch both official sources on every run:
+For every run:
 
-- https://github.blog/latest/
-- https://github.blog/changelog/
-
-Select only recent, factual updates that help developers learn GitHub faster.
-Keep summaries short and practical, follow Mona's editorial notes, and cite the
-specific GitHub Blog or Changelog source with a link for every sourced update.
-Update only `site/content/github-info.md`; preserve its useful existing guidance
-and replace stale items rather than appending an uncurated list. Do not infer
-facts beyond the fetched sources.
-
-When there is a useful, supported update, open one pull request targeting `main`
-for Mona to review. Submit it only through the configured
-`create-pull-request` safe output; do not write directly to `main` or use direct
-GitHub write operations. If neither source provides a useful update, or the
-required notes or source pages cannot be read, make no changes and call `noop`
-or `report_incomplete` with a brief reason, respectively.
+- Read `notes/mona-notes.md` and the current `site/content/github-info.md`.
+- Use web-fetch to read the GitHub Blog: https://github.blog/latest/
+- Use web-fetch to read the GitHub Changelog: https://github.blog/changelog/
+- Update only `site/content/github-info.md` with recent, factual items from
+  those sources that help developers learn GitHub faster. Keep summaries short
+  and practical, follow Mona's editorial notes, cite the source link for every
+  sourced update, preserve useful existing guidance, and replace stale items
+  rather than appending an uncurated list. Do not infer facts beyond the sources.
+- When there is a useful, supported update, open one pull request. Open a pull
+  request for Mona to review. Target `main` and use the configured
+  `create-pull-request` `safe-outputs` operation; do not write directly to
+  `main` or use direct GitHub write operations.
+- If neither source provides a useful update, make no changes and call `noop`
+  with a brief reason. If the notes or either source cannot be read, make no
+  changes and call `report_incomplete` with a brief reason.
