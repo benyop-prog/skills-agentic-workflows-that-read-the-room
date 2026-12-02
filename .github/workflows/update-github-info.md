@@ -40,10 +40,11 @@ For every run:
   and practical, follow Mona's editorial notes, cite the source link for every
   sourced update, preserve useful existing guidance, and replace stale items
   rather than appending an uncurated list. Do not infer facts beyond the sources.
-- When there is a useful, supported update, open one pull request. Open a pull
-  request for Mona to review. Target `main` and use the configured
-  `create-pull-request` `safe-outputs` operation; do not write directly to
-  `main` or use direct GitHub write operations.
+- When there is a useful, supported update, open one pull request.
+- Open a pull request for Mona to review.
+- Target `main` and use the configured `create-pull-request` `safe-outputs`
+  operation; do not write directly to `main` or use direct GitHub write
+  operations.
 - If neither source provides a useful update, make no changes and call `noop`
   with a brief reason. If the notes or either source cannot be read, make no
   changes and call `report_incomplete` with a brief reason.
