@@ -11,7 +11,7 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
-model: gpt-6.2-sol
+model: gpt-6-sol
 network:
   allowed:
     - github
