@@ -11,6 +11,7 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
+  model: gpt-4.1
 network:
   allowed:
     - github.blog
