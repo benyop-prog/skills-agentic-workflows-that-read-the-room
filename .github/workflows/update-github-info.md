@@ -11,11 +11,10 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
-  model: gpt-4.1
+model: gpt-5-mini
 network:
   allowed:
-    - github.blog
-    - github.com
+    - github
     - awesome-copilot.github.com
 tools:
   edit: true
