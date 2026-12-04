@@ -11,7 +11,7 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
-model: claude-haiku-4-5
+model: auto
 network:
   allowed:
     - github
